@@ -1,0 +1,50 @@
+ml_detector_node:
+  ros__parameters:
+    # params_32.yaml
+
+    # Choose "hdbscan" or "dbscan"
+    clustering_method: "hdbscan"
+
+    # HDBSCAN Clustering
+    hdbscan_min_cluster_size: 10
+    hdbscan_min_samples: 3
+
+    # DBSCAN Clustering
+    dbscan_eps: 0.010
+    dbscan_min_samples: 5
+    dbscan_eps_far: 0.002
+    dbscan_min_samples_far: 5
+    split_distance_threshold: 60.0
+
+    #################################
+    # Which classes to publish
+    #################################
+    enable_car: true
+    enable_pedestrian: true
+    enable_truck: true
+    enable_bicycle: false
+    enable_motorcycle: false
+    enable_semi_truck: false
+    enable_bus: false
+    enable_train: false
+
+    # Passthrough filter limits
+    filter_x_min: -65.0
+    filter_x_max: 65.0
+    filter_y_min: -65.0
+    filter_y_max: 65.0
+    filter_z_min: -5.0
+    filter_z_max: 5.0
+
+    max_cluster_min_z: 5.5
+
+    use_voxel_downsample: true
+    voxel_size: 0.1
+
+    debug_visualization: false
+
+    cloud_topic: "/metroml/zones_cloud" # "/ground_segmentation/nonground"
+    detected_objects_topic: "/metroml/detected_objects"
+    detected_object_markers_topic: "/metroml/detected_object_markers"
+    cluster_markers_topic: "/metroml/cluster_markers"
+    out_cloud_topic: "/metroml/source_cloud"

@@ -1,0 +1,83 @@
+ml_detector_node:
+  ros__parameters:
+    #################################
+    # Topic‑related parameters
+    #################################
+    input_topic: "/metroml/zones_cloud"
+    output_topic: "/metroml/detected_objects"
+    out_cloud_topic: "/metroml/source_cloud"
+    use_pass_through_filter: true
+    benchmark_mode: false
+
+    #################################
+    # PassThrough filter
+    #################################
+    pass_x_min: -120.0
+    pass_x_max:  120.0
+    pass_y_min: -120.0
+    pass_y_max:  120.0
+    pass_z_min:  -15.0
+    pass_z_max:   15.0
+
+    #################################
+    # Near / Far split
+    #################################
+    near_range: 30.0            # [m]
+
+    #################################
+    # VoxelGrid
+    #################################
+    near_voxel_size: 0.10       # [m]
+    far_voxel_size:  0.10       # [m]
+    pre_split_voxel_size: 0.1
+
+
+    #################################
+    # DBSCAN
+    #  – tuned for Hesai 128‑beam
+    #################################
+    near_dbscan_epsilon:    0.30
+    near_dbscan_min_points: 10
+
+    far_dbscan_epsilon:     1.00
+    far_dbscan_min_points:  3
+
+    #################################
+    # Misc
+    #################################
+    reflectivity_diff: 9999.0        # disable refl. gating
+    cluster_max_size: 10000
+    max_ground_clearance: 0.30     # [m] – skip flying points
+
+    #################################
+    # Which classes to publish
+    #################################
+    enable_car: true
+    enable_pedestrian: true
+    enable_truck: true
+    enable_bicycle: true
+    enable_motorcycle: true
+    enable_semi_truck: true
+    enable_bus: true
+    enable_train: false
+
+
+    # CRITICAL: Fix async processing issues
+    enable_async: false                    # Disable problematic async mode
+    enable_parallel_processing: false       # Keep parallelism within frame
+    max_processing_queue_size: 20          # If you enable async later
+    drop_oldest_on_full: false            # Don't drop frames silently
+
+    # Disable C++ tuned parameters to use your basic ones
+    near_dbscan_epsilon_tuned: 0.0        # Use near_dbscan_epsilon instead
+    far_dbscan_epsilon_tuned: 0.0         # Use far_dbscan_epsilon instead
+    far_dbscan_min_points_tuned: 0        # Use far_dbscan_min_points instead
+
+    # Enable debugging
+    publish_markers: true
+    publish_debug_markers: true
+    disable_debug_markers: false
+    disable_visualization_markers: false
+
+    # Processing controls
+    marker_stride: 1
